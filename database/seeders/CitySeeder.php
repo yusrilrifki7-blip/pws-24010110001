@@ -23,4 +23,5 @@ class CitySeeder extends Seeder
             City::create(['province_id' => $province->id, 'code' => $code, 'name' => $name]);
         }
     }
+    
 }
