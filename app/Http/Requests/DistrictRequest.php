@@ -29,4 +29,5 @@ class DistrictRequest extends FormRequest
             'name' => [$wajib, 'string', 'max:100'],
         ];
     }
+    
 }
