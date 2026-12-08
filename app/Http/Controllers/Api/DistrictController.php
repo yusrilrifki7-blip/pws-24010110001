@@ -45,4 +45,5 @@ class DistrictController extends Controller
 
         return response()->noContent();
     }
+    
 }
