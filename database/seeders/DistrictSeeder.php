@@ -26,4 +26,5 @@ class DistrictSeeder extends Seeder
             }
         }
     }
+    
 }
