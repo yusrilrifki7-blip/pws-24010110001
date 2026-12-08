@@ -13,7 +13,7 @@ class District extends Model
 
     // supaya city_id selalu tampil sebagai angka di JSON
     protected $casts = ['city_id' => 'integer'];
-
+    
     public function city()
     {
         return $this->belongsTo(City::class);
