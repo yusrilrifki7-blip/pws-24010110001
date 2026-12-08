@@ -29,4 +29,5 @@ class CityRequest extends FormRequest
             'name' => [$wajib, 'string', 'max:100'],
         ];
     }
+    
 }
