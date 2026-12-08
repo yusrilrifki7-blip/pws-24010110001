@@ -47,4 +47,5 @@ class CityController extends Controller
 
         return response()->noContent();
     }
+    
 }
