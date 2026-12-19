@@ -47,5 +47,19 @@ class CityController extends Controller
 
         return response()->noContent();
     }
+
+    // Memulihkan city yang sudah dihapus (khusus admin, lewat Gate restore-regions)
+    public function restore(int $id)
+    {
+        // onlyTrashed: hanya mencari data terhapus; 404 jika tidak ada / masih aktif
+        $city = City::onlyTrashed()->findOrFail($id);
+
+        // Induk (province) harus aktif, jika tidak kota menjadi data tanpa induk
+        abort_unless(Province::whereKey($city->province_id)->exists(), 409, 'Province is deleted.');
+
+        $city->restore();
+
+        return new CityResource($city);
+    }
     
 }
