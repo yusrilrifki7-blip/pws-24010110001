@@ -14,8 +14,9 @@ class ProvinceSeeder extends Seeder
      */
     public function run(): void
     {
-        Province::create(['code' => 'NTB','name' => 'Nusa Tenggara Barat',]);
-        Province::create(['code' => 'NTT','name' => 'Nusa Tenggara Timur',]);
-        Province::create(['code' => 'SUMUT','name' => 'Sumatera Utara',]);
+        // updateOrCreate: aman dijalankan berulang kali (tidak error "Duplicate entry")
+        Province::updateOrCreate(['code' => 'NTB'], ['name' => 'Nusa Tenggara Barat']);
+        Province::updateOrCreate(['code' => 'NTT'], ['name' => 'Nusa Tenggara Timur']);
+        Province::updateOrCreate(['code' => 'SUMUT'], ['name' => 'Sumatera Utara']);
     }
 }
