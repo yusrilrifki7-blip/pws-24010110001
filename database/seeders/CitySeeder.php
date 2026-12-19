@@ -20,7 +20,7 @@ class CitySeeder extends Seeder
         ];
 
         foreach ($cities as $code => $name) {
-            City::create(['province_id' => $province->id, 'code' => $code, 'name' => $name]);
+            City::updateOrCreate(['code' => $code], ['province_id' => $province->id, 'name' => $name]);
         }
     }
     
