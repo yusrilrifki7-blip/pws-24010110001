@@ -7,11 +7,12 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
-    {
-        $this->call([
-            ProvinceSeeder::class,
-            CitySeeder::class,
-            DistrictSeeder::class,
-        ]);
-    }
+{
+    $this->call([
+        ProvinceSeeder::class,
+        CitySeeder::class,
+        DistrictSeeder::class,
+        UserSeeder::class,
+    ]);
+}
 }
