@@ -22,7 +22,7 @@ class DistrictSeeder extends Seeder
             $city = City::where('code', $cityCode)->firstOrFail();
 
             foreach ($districts as $code => $name) {
-                District::create(['city_id' => $city->id, 'code' => $code, 'name' => $name]);
+                District::updateOrCreate(['code' => $code], ['city_id' => $city->id, 'name' => $name]);
             }
         }
     }
