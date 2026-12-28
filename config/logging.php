@@ -126,6 +126,24 @@ return [
             'replace_placeholders' => true,
         ],
 
+        // Log request API (Modul 12)
+        'api' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/api.log'),
+            'level' => 'info',
+            'formatter' => Monolog\Formatter\JsonFormatter::class,
+            'max_files' => env('LOG_API_DAYS', 30),
+        ],
+
+        // Riwayat perubahan data wilayah
+        'audit' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/audit.log'),
+            'level' => 'info',
+            'formatter' => Monolog\Formatter\JsonFormatter::class,
+            'max_files' => env('LOG_AUDIT_DAYS', 90),
+        ],
+
         'null' => [
             'driver' => 'monolog',
             'handler' => NullHandler::class,

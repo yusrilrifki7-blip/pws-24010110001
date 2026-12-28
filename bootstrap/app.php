@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\LogApiRequest;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -17,6 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Catat setiap request API (Modul 12)
+        $middleware->api(append: [LogApiRequest::class]);
+
         // API tidak punya halaman login: tamu cukup dibalas 401, bukan di-redirect
         $middleware->redirectGuestsTo(
             fn (Request $request) => $request->is('api/*') ? null : '/login'

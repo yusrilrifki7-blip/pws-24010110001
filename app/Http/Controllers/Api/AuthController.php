@@ -7,6 +7,7 @@ use App\Http\Requests\LoginRequest;
 use App\Http\Resources\UserResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Dedoc\Scramble\Attributes\Response;
 
 class AuthController extends Controller
 {
@@ -27,6 +28,7 @@ class AuthController extends Controller
         return new UserResource($request->user());
     }
 
+    #[Response(401, 'Token Tidak Ada, Rusak, sudah di-blacklist, atau melewati batas refresh', type:'array{message:string}')]
     public function refresh()
     {
         return $this->tokenResponse(auth('api')->refresh());
