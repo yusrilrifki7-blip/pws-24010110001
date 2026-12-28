@@ -107,3 +107,19 @@ php artisan key:generate
 php artisan jwt:secret
 php artisan migrate:fresh --seed
 ```
+
+---
+
+## Tugas 4: Audit Log, Dokumentasi, dan Pengujian
+
+Setelah clone, jalankan juga `php artisan jwt:secret`. Dokumentasi API ada di `/docs/api`.
+
+### Contoh baris audit log city.updated
+
+```json
+{"message":"city.updated","context":{"user_id":1,"id":2,"changes":{"name":{"old":"Kota Medan","new":"Medan"}}},"level":200,"level_name":"INFO","channel":"local","datetime":"2026-12-28T11:04:04.762877+00:00","extra":{"request_id":"fcd8c07f-47d5-491b-8c1d-7e962371c2b4"}}
+```
+
+### Hasil php artisan test
+
+![Hasil test](docs/test.png)
